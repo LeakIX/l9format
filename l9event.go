@@ -1,6 +1,10 @@
 package l9format
 
-import "time"
+import (
+	"bytes"
+	"encoding/json"
+	"time"
+)
 
 const SEVERITY_CRITICAL = "critical"
 const SEVERITY_HIGH = "high"
@@ -130,6 +134,38 @@ type GeoLocation struct {
 type GeoPoint struct {
 	Latitude  float64 `json:"lat"`
 	Longitude float64 `json:"lon"`
+}
+
+func formatJSONFloat(v float64) ([]byte, error) {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return nil, err
+	}
+	if !bytes.ContainsAny(b, ".eE") {
+		b = append(b, '.', '0')
+	}
+	return b, nil
+}
+
+// MarshalJSON writes lat and lon with a decimal point or exponent.
+// It writes whole numbers such as 0 as 0.0.
+// Strict JSON consumers then read lat and lon as floats, not integers.
+func (g GeoPoint) MarshalJSON() ([]byte, error) {
+	lat, err := formatJSONFloat(g.Latitude)
+	if err != nil {
+		return nil, err
+	}
+	lon, err := formatJSONFloat(g.Longitude)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]byte, 0, len(`{"lat":,"lon":}`)+len(lat)+len(lon))
+	out = append(out, `{"lat":`...)
+	out = append(out, lat...)
+	out = append(out, `,"lon":`...)
+	out = append(out, lon...)
+	out = append(out, '}')
+	return out, nil
 }
 
 type Network struct {

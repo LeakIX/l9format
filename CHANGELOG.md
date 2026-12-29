@@ -21,6 +21,11 @@ All notable changes to this project will be documented in this file.
 - Added `cooldown: default-days: 7` to dependabot updates to satisfy the
   zizmor `dependabot-cooldown` audit ([9f8a43e])
 
+### Fixed
+
+- Write `lat` and `lon` as floats with a decimal point, also for whole
+  numbers and the zero value (`0.0`, not `0`) ([bd97811])
+
 ## [1.3.1]
 
 ### Changed
@@ -63,3 +68,4 @@ All notable changes to this project will be documented in this file.
 [7ed9cc3]: https://github.com/LeakIX/l9format/commit/7ed9cc3
 [21a782a]: https://github.com/LeakIX/l9format/commit/21a782a
 [9f8a43e]: https://github.com/LeakIX/l9format/commit/9f8a43e
+[bd97811]: https://github.com/LeakIX/l9format/commit/bd97811

@@ -111,8 +111,8 @@
     "country_name": "",
     "region_name": "",
     "location": {
-      "lat": 0,
-      "lon": 0
+      "lat": 0.0,
+      "lon": 0.0
     }
   },
   "network": {
